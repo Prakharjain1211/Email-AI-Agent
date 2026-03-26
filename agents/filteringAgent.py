@@ -49,7 +49,7 @@ def filterEmail(email: dict) -> str:
 
     # Initialize OpenAI chat model
     model = ChatOpenAI(
-        model="gpt-3.5-turbo",   # ⚠️ older model, can upgrade
+        model="gpt-4o-mini",
         temperature=0.2,         # low randomness → consistent classification
         openai_api_key=OPENAI_API_KEY
     )
@@ -57,7 +57,7 @@ def filterEmail(email: dict) -> str:
     # Send prompt to LLM and get response
     response = model.invoke(prompt)
 
-    # Extract text output properly (important fix)
+    # Extract text output properly
     classificationText = cleanText(response.content.lower())
 
     # Log raw output for debugging
